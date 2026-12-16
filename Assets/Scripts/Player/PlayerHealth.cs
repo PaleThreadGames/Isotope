@@ -1,7 +1,10 @@
+using System;
 using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour, IDamageable
 {
+    public event Action<int> OnDamaged;
+    public event Action OnCollapsed;
     [Header("Atomic Integrity")]
     public int currentProtons = 3;
     public int maxProtons = 5;
@@ -28,7 +31,11 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     public void TakeDamage(int amount)
     {
+        if (amount <= 0)
+            return;
+
         currentProtons -= amount;
+        OnDamaged?.Invoke(amount);
         if (currentProtons <= 0) Collapse();
     }
 
@@ -38,8 +45,14 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         TakeDamage(dmg);
     }
 
+    void IDamageable.TakeDamage(DamageInfo info)
+    {
+        ((IDamageable)this).TakeDamage(info.Amount);
+    }
+
     void Collapse()
     {
         Debug.Log("Atomic Structure Collapsed: Game Over");
+        OnCollapsed?.Invoke();
     }
 }

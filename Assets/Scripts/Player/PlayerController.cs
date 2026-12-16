@@ -1,14 +1,20 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
 
 public class PlayerController : MonoBehaviour
-
 {
     [Header("Movement Settings")]
     public float moveSpeed = 8f;
     public float jumpForce = 12f;
-    
+
+    [Header("Double Jump Settings")]
+    public int maxExtraJumps = 1;
+    public float doubleJumpForce = 11f;
+    public float coyoteTime = 0.1f;
+    public GameObject doubleJumpVFXPrefab;
+
     [Header("Dash Settings")]
     public float dashForce = 24f;
     public float dashDuration = 0.2f;
@@ -27,10 +33,21 @@ public class PlayerController : MonoBehaviour
     private float originalGravity;
     private float facingDirection = 1f;
 
-    void Start() 
+    private int extraJumpsRemaining;
+    private float coyoteTimeCounter;
+    private float jumpGroundLockTimer;
+
+    public float FacingDirection => facingDirection;
+    public bool IsGrounded => isGrounded;
+    public bool IsDashing => isDashing;
+    public event Action OnJumped;
+    public event Action OnDashed;
+
+    void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         originalGravity = rb.gravityScale;
+        extraJumpsRemaining = maxExtraJumps;
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -45,15 +62,32 @@ public class PlayerController : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        if (isDashing) return; // Prevent jumping while dashing
+        if (isDashing || !context.started) return;
 
-        if (context.started && isGrounded)
+        if (isGrounded || coyoteTimeCounter > 0f)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            isGrounded = false;
+            coyoteTimeCounter = 0f;
+            jumpGroundLockTimer = 0.08f;
+            OnJumped?.Invoke();
+        }
+        else if (extraJumpsRemaining > 0)
+        {
+            extraJumpsRemaining--;
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, doubleJumpForce);
+            OnJumped?.Invoke();
+
+            if (doubleJumpVFXPrefab != null)
+            {
+                Vector3 puffPos = groundCheck != null
+                    ? groundCheck.position
+                    : transform.position + Vector3.down * 0.4f;
+                Instantiate(doubleJumpVFXPrefab, puffPos, Quaternion.identity);
+            }
         }
     }
 
-    // New Dash Input Method
     public void OnDash(InputAction.CallbackContext context)
     {
         if (context.started && canDash && !isDashing)
@@ -66,10 +100,11 @@ public class PlayerController : MonoBehaviour
     {
         canDash = false;
         isDashing = true;
-        
+        OnDashed?.Invoke();
+
         // Dash in current move direction, or continue facing direction when idle
         float dashDir = moveInput.x != 0f ? Mathf.Sign(moveInput.x) : facingDirection;
-        
+
         rb.gravityScale = 0f; // Stay level during dash
         rb.linearVelocity = new Vector2(dashDir * dashForce, 0f);
 
@@ -108,18 +143,37 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    bool IsWallToRight() => Physics2D.Raycast(transform.position, Vector2.right, 0.6f, groundLayer);
-    bool IsWallToLeft() => Physics2D.Raycast(transform.position, Vector2.left, 0.6f, groundLayer);
+    bool IsWallToRight() => Physics2D.Raycast(transform.position + Vector3.up * 0.44f, Vector2.right, 0.55f, groundLayer);
+    bool IsWallToLeft() => Physics2D.Raycast(transform.position + Vector3.up * 0.44f, Vector2.left, 0.55f, groundLayer);
 
     bool IsTouchingWall()
     {
-        RaycastHit2D hitRight = Physics2D.BoxCast(transform.position, new Vector2(0.5f, 0.8f), 0, Vector2.right, wallCheckDistance, groundLayer);
-        RaycastHit2D hitLeft = Physics2D.BoxCast(transform.position, new Vector2(0.5f, 0.8f), 0, Vector2.left, wallCheckDistance, groundLayer);
+        Vector2 origin = (Vector2)transform.position + Vector2.up * 0.44f;
+        RaycastHit2D hitRight = Physics2D.BoxCast(origin, new Vector2(0.6f, 1.3f), 0, Vector2.right, wallCheckDistance, groundLayer);
+        RaycastHit2D hitLeft = Physics2D.BoxCast(origin, new Vector2(0.6f, 1.3f), 0, Vector2.left, wallCheckDistance, groundLayer);
         return hitRight.collider != null || hitLeft.collider != null;
     }
 
     void Update()
     {
-        isGrounded = Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);
+        if (jumpGroundLockTimer > 0f)
+        {
+            jumpGroundLockTimer -= Time.deltaTime;
+            isGrounded = false;
+        }
+        else
+        {
+            isGrounded = groundCheck != null && Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);
+        }
+
+        if (isGrounded)
+        {
+            coyoteTimeCounter = coyoteTime;
+            extraJumpsRemaining = maxExtraJumps;
+        }
+        else if (coyoteTimeCounter > 0f)
+        {
+            coyoteTimeCounter -= Time.deltaTime;
+        }
     }
 }

@@ -26,8 +26,8 @@ Transform:
   m_GameObject: {fileID: 1152276234705013219}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: -1, w: 0}
-  m_LocalPosition: {x: 0, y: 4.58, z: 0}
-  m_LocalScale: {x: 1.7391304, y: 2.5806453, z: 1}
+  m_LocalPosition: {x: 0, y: 2.4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 89592910545661658}
@@ -109,7 +109,7 @@ Transform:
   m_GameObject: {fileID: 3776513400453203121}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -1, z: 0}
+  m_LocalPosition: {x: 0, y: -0.39, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -131,6 +131,10 @@ GameObject:
   - component: {fileID: 6189473491865697656}
   - component: {fileID: 1349270902326116126}
   - component: {fileID: 6384425551064108384}
+  - component: {fileID: 7554387284333552099}
+  - component: {fileID: 7554387284333552100}
+  - component: {fileID: 7554387284333552101}
+  - component: {fileID: 7554387284333552102}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -148,11 +152,12 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -12, y: -3, z: 0}
-  m_LocalScale: {x: 0.575, y: 0.3875, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4890758901484520408}
   - {fileID: 6659389246674940202}
+  - {fileID: 4890758901484520499}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1974517691892480121
@@ -204,12 +209,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -9095717837082945937, guid: 207ee8102dd4143d288186ef0be518ee, type: 3}
+  m_Sprite: {fileID: 7104200010000000000, guid: a864e9abac214ee998e6e501550c7d78, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 2}
+  m_Size: {x: 2.048, y: 2.048}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -228,6 +233,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   moveSpeed: 8
   jumpForce: 12
+  maxExtraJumps: 1
+  doubleJumpForce: 11
+  coyoteTime: 0.1
+  doubleJumpVFXPrefab: {fileID: 300001, guid: 6d9084e5f7c943ad418e95c0a3d626fb, type: 3}
   dashForce: 24
   dashDuration: 0.2
   dashCooldown: 1
@@ -336,6 +345,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 71e754bc-d293-43e3-8139-76799a738d32
     m_ActionName: 'Player/Dash[/Keyboard/tab]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7554387284333552099}
+        m_TargetAssemblyTypeName: PlayerShooter, Assembly-CSharp
+        m_MethodName: OnAttack
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: d8f29e4a-6c1b-48f5-9a3e-52b8c4107f92
+    m_ActionName: 'Player/Attack[/Mouse/leftButton,/Keyboard/j,/Gamepad/buttonWest]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -375,17 +400,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.0070647895, y: 0.062898576}
+  m_Offset: {x: 0, y: 0.59}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 2}
-    newSize: {x: 1, y: 2}
+    pivot: {x: 0.5, y: 0.2407}
+    oldSize: {x: 2.048, y: 2.048}
+    newSize: {x: 2.048, y: 2.048}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.985872, y: 1.6226081}
+  m_Size: {x: 0.64, y: 1.38}
   m_EdgeRadius: 0
 --- !u!58 &1349270902326116126
 CircleCollider2D:
@@ -421,8 +446,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.005618386, y: -0.31701428}
-  m_Radius: 0.47652826
+  m_Offset: {x: 0, y: -0.097}
+  m_Radius: 0.3
 --- !u!114 &6384425551064108384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -436,3 +461,111 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerTargetBinder
   playerReference: {fileID: 11400000, guid: 6a069c1711b7cd24a8696fe60e70904f, type: 2}
+--- !u!1 &3776513400453203199
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4890758901484520499}
+  m_Layer: 3
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4890758901484520499
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3776513400453203199}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.66, y: 0.81, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 89592910545661658}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7554387284333552099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8286023065097365941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b7e62c3d5a7418b2f6c73ae81b404d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerShooter
+  projectilePrefab: {fileID: 200001, guid: 295c40a1b3854f690d4a518c6f92e2b7, type: 3}
+  muzzleFlashPrefab: {fileID: 400001, guid: 9e4f2a6c8d134b75a20f6c831e5d7492, type: 3}
+  firePoint: {fileID: 4890758901484520499}
+  muzzleOffset: {x: 0.66, y: 0.81}
+  projectileSpawnForwardOffset: 0.14
+  projectileSpeed: 16
+  fireCooldown: 0.25
+  allowHoldToFire: 1
+--- !u!95 &7554387284333552100
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8286023065097365941}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: bbf712d53c3049dc89276b580aba35a3, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7554387284333552101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8286023065097365941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcbcdbdbc9dc4da794a05a6bc2ee7f6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimatorBridge
+  animator: {fileID: 7554387284333552100}
+  spriteRenderer: {fileID: 1974517691892480121}
+  playerController: {fileID: 7554387284333552011}
+  playerShooter: {fileID: 7554387284333552099}
+  playerHealth: {fileID: 7554387284333552102}
+  rb: {fileID: 9082734922570927746}
+--- !u!114 &7554387284333552102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8286023065097365941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e52968d79eacc1c4780f4049ecf2cdca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  currentProtons: 3
+  maxProtons: 5
+  ionConcentration: 0
+  maxConcentration: 100
+  healCost: 33
