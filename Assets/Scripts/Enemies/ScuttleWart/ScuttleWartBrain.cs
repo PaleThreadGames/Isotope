@@ -43,6 +43,12 @@ public class ScuttleWartBrain
         if (_health.IsDead)
             return;
 
+        if (_motor.TickKnockbackFixed())
+        {
+            _anim.SetLocomotionSpeed(0f);
+            return;
+        }
+
         if (_anim.IsMovementLockedByAttackAnimator)
         {
             _motor.StopHorizontal();

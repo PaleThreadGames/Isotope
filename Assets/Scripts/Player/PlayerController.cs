@@ -28,6 +28,7 @@ public class PlayerController : MonoBehaviour
     public float wallCheckDistance = 0.1f;
 
     private Rigidbody2D rb;
+    private Collider2D playerCollider;
     private Vector2 moveInput;
     private bool isGrounded;
     private float originalGravity;
@@ -46,6 +47,7 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        playerCollider = GetComponent<Collider2D>();
         originalGravity = rb.gravityScale;
         extraJumpsRemaining = maxExtraJumps;
     }
@@ -54,7 +56,11 @@ public class PlayerController : MonoBehaviour
     {
         moveInput = context.ReadValue<Vector2>();
 
-        if (moveInput.x != 0f)
+        if (Mathf.Abs(moveInput.x) < 0.15f)
+        {
+            moveInput.x = 0f;
+        }
+        else
         {
             facingDirection = Mathf.Sign(moveInput.x);
         }
@@ -63,6 +69,11 @@ public class PlayerController : MonoBehaviour
     public void OnJump(InputAction.CallbackContext context)
     {
         if (isDashing || !context.started) return;
+
+        if (isGrounded && moveInput.y < -0.5f && Isotope.World.Zone1.OneWayCatwalk.IsColliderStandingOnAny(playerCollider))
+        {
+            return;
+        }
 
         if (isGrounded || coyoteTimeCounter > 0f)
         {

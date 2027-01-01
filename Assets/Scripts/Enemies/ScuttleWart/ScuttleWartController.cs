@@ -10,6 +10,7 @@ using UnityEngine;
 [RequireComponent(typeof(EnemyPerception))]
 [RequireComponent(typeof(EnemyGroundMovement))]
 [RequireComponent(typeof(EnemyAnimatorBridge))]
+[RequireComponent(typeof(EnemyHitFeedback))]
 [RequireComponent(typeof(ScuttleWartProjectileAttack))]
 public class ScuttleWartController : MonoBehaviour
 {
@@ -132,6 +133,11 @@ public class ScuttleWartController : MonoBehaviour
     public void TakeDamage(float amount)
     {
         _enemyHealth.TakeDamage(amount);
+    }
+
+    public void TakeDamage(DamageInfo info)
+    {
+        _enemyHealth.TakeDamage(info);
     }
 
     void OnCollisionEnter2D(Collision2D collision)

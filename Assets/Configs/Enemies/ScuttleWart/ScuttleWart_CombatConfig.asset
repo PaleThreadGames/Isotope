@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyCombatConfig
   maxHealth: 3
   knockbackForceToPlayer: 18
+  knockbackResistance: 0
+  hitFlashDuration: 0.1

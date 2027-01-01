@@ -133,6 +133,12 @@ public class EnemyPerception : MonoBehaviour
         return EffectiveAttackRadius;
     }
 
+    /// <summary>Alerts the enemy (e.g. when hit from outside its vision cone) so it remembers the player.</summary>
+    public void Alert()
+    {
+        _timeSinceSawPlayer = 0f;
+    }
+
     void OnDrawGizmosSelected()
     {
         float detectR = perceptionConfig != null ? perceptionConfig.detectionRadius : detectionRadius;

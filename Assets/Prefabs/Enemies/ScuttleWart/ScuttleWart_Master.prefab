@@ -193,6 +193,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: 50975f28518ab8f48ac0b174b8886689, type: 3}
       insertIndex: -1
       addedObject: {fileID: -554742206088731336}
+    - targetCorrespondingSourceObject: {fileID: -2253911629886400664, guid: 50975f28518ab8f48ac0b174b8886689, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6728394051627384950}
   m_SourcePrefab: {fileID: -8435245712485981826, guid: 50975f28518ab8f48ac0b174b8886689, type: 3}
 --- !u!4 &2626293473307033966 stripped
 Transform:
@@ -426,6 +429,21 @@ MonoBehaviour:
   deathVFXPrefab: {fileID: 4748681987041982144, guid: bb7791d8f3e02c044b7a1c985476c979, type: 3}
   vfxColor: {r: 0.7924528, g: 0.32628557, b: 0.056069765, a: 1}
   vfxLifetime: 1.2
+--- !u!114 &6728394051627384950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2999271390204602635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3f6ea4b5d2f4903a7e4fb26093d8c51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHitFeedback
+  hitFlashMaterial: {fileID: 2100000, guid: b2e5d93a4c1e48f296d3ea15f82c7b40, type: 2}
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  defaultFlashDuration: 0.1
 --- !u!95 &6430467362913366955 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 1160356261127867848, guid: 50975f28518ab8f48ac0b174b8886689, type: 3}

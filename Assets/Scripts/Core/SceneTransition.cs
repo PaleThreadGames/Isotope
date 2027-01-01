@@ -28,7 +28,7 @@ public class SceneTransition : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (!_canTransition) return;
+        if (!_canTransition || string.IsNullOrEmpty(_targetSceneName)) return;
 
         if (other.CompareTag("Player") || other.GetComponent<PlayerController>() != null)
         {

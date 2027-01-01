@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Ground motor: patrol edge/wall, chase, flip. Does not decide why it moves.
+/// Ground motor: patrol edge/wall, chase, flip, and hit knockback. Does not decide why it moves.
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
 public class EnemyGroundMovement : MonoBehaviour, IMovable
@@ -31,8 +31,13 @@ public class EnemyGroundMovement : MonoBehaviour, IMovable
     float patrolWaitTime = 2f;
 
     Rigidbody2D _rb;
+    Collider2D _bodyCollider;
     int _moveDirection = 1;
     bool _isWaiting;
+
+    float _knockbackTimer;
+    float _knockbackDuration;
+    float _knockbackInitialSpeedX;
 
     /// <summary>Set by orchestrator: still patrolling when patrol wait coroutine ends.</summary>
     public Func<bool> IsPatrollingStateActive { get; set; }
@@ -40,6 +45,8 @@ public class EnemyGroundMovement : MonoBehaviour, IMovable
     public Transform Transform => transform;
 
     public bool IsPatrolWaiting => _isWaiting;
+
+    public bool IsKnockedBack => _knockbackTimer > 0f;
 
     float EffectiveMoveSpeed => movementConfig != null ? movementConfig.moveSpeed : moveSpeed;
     float EffectiveFlipDeadzone => movementConfig != null ? movementConfig.flipDeadzone : flipDeadzone;
@@ -52,6 +59,7 @@ public class EnemyGroundMovement : MonoBehaviour, IMovable
     void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
+        _bodyCollider = GetComponent<Collider2D>();
         if (_rb.mass < 50f && movementConfig != null)
             _rb.mass = Mathf.Max(_rb.mass, MinMass);
         else if (_rb.mass < 50f)
@@ -80,6 +88,55 @@ public class EnemyGroundMovement : MonoBehaviour, IMovable
             groundCheckDistance = legacyGroundDist;
             patrolWaitTime = legacyPatrolWait;
         }
+    }
+
+    public void ApplyKnockback(Vector2 direction, float speed, float duration)
+    {
+        if (speed <= 0f || duration <= 0f)
+            return;
+
+        float dirX = Mathf.Abs(direction.x) > 0.01f
+            ? Mathf.Sign(direction.x)
+            : (transform.localScale.x > 0f ? -1f : 1f);
+
+        _isWaiting = false;
+        _knockbackDuration = duration;
+        _knockbackTimer = duration;
+        _knockbackInitialSpeedX = dirX * speed;
+
+        // Subtle upward jolt if resting on the ground
+        float upVel = Mathf.Abs(_rb.linearVelocity.y) < 0.15f ? Mathf.Min(1.6f, speed * 0.3f) : _rb.linearVelocity.y;
+        _rb.linearVelocity = new Vector2(_knockbackInitialSpeedX, upVel);
+    }
+
+    public bool TickKnockbackFixed()
+    {
+        if (_knockbackTimer <= 0f)
+            return false;
+
+        _knockbackTimer -= Time.fixedDeltaTime;
+        if (_knockbackTimer <= 0f)
+        {
+            _knockbackTimer = 0f;
+            _rb.linearVelocity = new Vector2(0f, _rb.linearVelocity.y);
+            return false;
+        }
+
+        float normalizedRemaining = Mathf.Clamp01(_knockbackTimer / Mathf.Max(0.001f, _knockbackDuration));
+        // Ease-out curve so knockback starts snappy and settles smoothly
+        float currentVelX = _knockbackInitialSpeedX * (normalizedRemaining * normalizedRemaining);
+
+        // Stop horizontal push if backed up against a wall
+        float dirX = Mathf.Sign(_knockbackInitialSpeedX);
+        Vector2 castOrigin = _bodyCollider != null ? (Vector2)_bodyCollider.bounds.center : (Vector2)transform.position + Vector2.up * 0.6f;
+        float halfWidth = _bodyCollider != null ? _bodyCollider.bounds.extents.x : 0.75f;
+        bool blockedByWall = Physics2D.Raycast(castOrigin, new Vector2(dirX, 0f), halfWidth + 0.12f, groundLayer);
+
+        if (blockedByWall)
+            currentVelX = 0f;
+
+        _rb.linearVelocity = new Vector2(currentVelX, _rb.linearVelocity.y);
+        return true;
     }
 
     public void StopHorizontal()

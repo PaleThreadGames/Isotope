@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISOTOPE — Design &amp; Lore Bible</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">ISOTOPE — Design &amp; Lore Bible</h1>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--success)]/15 text-[var(--success)] border border-[var(--success)]/30">QC 7/7 PASS</span>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">2D Sci-Fi Horror Metroidvania &bull; Unity 2D URP &bull; V7 Canon + Unified Expansion</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-1 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] font-mono">Protagonist: ISO-08</span>
+        <span class="px-2.5 py-1 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] font-mono">Maker: Dr. Aris Thorne</span>
+        <span class="px-2.5 py-1 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] font-mono">Zones: 9 + Secret</span>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 border-b border-[var(--border)]" aria-label="Bible Sections">
+      <button data-tab="story" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">Story &amp; Lineage</button>
+      <button data-tab="combat" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--sidebar)]">Combat &amp; Core Lab</button>
+      <button data-tab="world" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--sidebar)]">9-Zone World Map</button>
+      <button data-tab="abilities" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--sidebar)]">Abilities &amp; Gates</button>
+      <button data-tab="bestiary" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--sidebar)]">Bestiary &amp; Bosses</button>
+      <button data-tab="horror" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--sidebar)]">Horror, NPCs &amp; Relays</button>
+    </nav>
+
+    <!-- TAB 1: STORY & LINEAGE -->
+    <section id="tab-story" class="tab-panel space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <h2 class="text-sm font-semibold text-[var(--primary)]">Entropy vs. Persistence</h2>
+          <p class="text-xs leading-relaxed text-[var(--muted-foreground)]"><strong>The Null Point</strong> is not cruel—it views life as an agonizing "excited state" and offers cold peace at zero Kelvin. Staying alive is exhausting thermodynamic work, mirrored by the <strong>Excited State (&gt;80% Ion)</strong> leaking ions into the air.</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <h2 class="text-sm font-semibold text-[var(--primary)]">Poison as Medicine</h2>
+          <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">ISO-08's <strong>Paradox Core</strong> is an entangled sliver sheared from The Null Point's own event horizon, stolen by Dr. Aris Thorne. Every Blaster shot and Fusion repair is controlled self-poisoning.</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <h2 class="text-sm font-semibold text-[var(--primary)]">Analog Permanence</h2>
+          <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">Silicon bit-rots in The Entropy; flesh dissolves. Only heavy lead-tungsten, vacuum relays, and Maren Thorne's perfused <strong>Synaptic Ampoule</strong> endure—immune to digitized glitching.</p>
+        </div>
+      </div>
+
+      <!-- Historical Timeline & Story Acts -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="text-base font-semibold">Historical Timeline (Relative to Breach Year 0)</h2>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)]">
+              <div class="font-semibold">Years -140 to -1 &bull; The Valence Directorate</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Chief Architect <strong>Chancellor Vesper Solis</strong> builds <em>Project Halcyon</em> (Halcyon Collider) to tap an extra-dimensional manifold, ignoring safety dissenters.</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)]">
+              <div class="font-semibold text-[var(--warning)]">Year 0 &bull; The Breach Event (The Unbinding)</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Seventh harmonic ring tears open a singularity. <strong>The Entropy</strong> spills out; digital grids liquefy and matter unbinds.</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)]">
+              <div class="font-semibold">Years 1–95 &bull; Cascade &amp; Bunker Eras</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Coolant towers flood the basin (<em>Heavy Water Marshes</em>); survivors seal themselves in <em>Lead-Lined Crypts</em> (Vault-04, Vault-09).</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)]">
+              <div class="font-semibold">Years 88–107 &bull; The ISO Project &amp; Awakening</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Exiled from Vault-04 after ISO-03's leak, <strong>Dr. Aris Thorne</strong> builds ISO-01..08 in <em>Enclave Zero</em>, departs with ISO-07, and holds the Manual Override Chamber for 3 years until ISO-08 wakes in Year 107.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h2 class="text-base font-semibold">Three Canonical Endings</h2>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)]">
+              <div class="font-semibold">Ending A: Half-Life Extended <span class="text-[var(--muted-foreground)] font-normal">(Containment)</span></div>
+              <p class="text-[var(--muted-foreground)] mt-1">ISO-08 locks into the Halcyon Collider's central socket as a living control rod, throttling The Null Point to a slow half-life so Vault-09 (Mara Vance &amp; Kael) can rebuild.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)]">
+              <div class="font-semibold text-[var(--accent)]">Ending B: Absolute Zero <span class="text-[var(--muted-foreground)] font-normal">(Cold Stillness)</span></div>
+              <p class="text-[var(--muted-foreground)] mt-1">Triggered at the Core Console or via 3 hidden Resonance Shrines. ISO-08 returns the Paradox Core, washing Earth in painless, silent equilibrium at 0 K.</p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)]">
+              <div class="font-semibold text-[var(--success)]">Ending C: Critical Transmutation <span class="text-[var(--muted-foreground)] font-normal">(True / Synthesis)</span></div>
+              <p class="text-[var(--muted-foreground)] mt-1">Requires 3 Valence Symmetry Schematics, Maker + ISO-07 logs, and triggering <strong>Excited State (&gt;80% Ion)</strong> at the finale. Folds the singularity into a self-sustaining subterranean fusion star.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ISO Lineage -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-semibold">The ISO Predecessor Lineage (ISO-00 through ISO-08)</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">Click any unit to inspect fate &amp; gameplay yield</span>
+        </div>
+        <div id="iso-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2"></div>
+        <div id="iso-detail" class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] text-xs space-y-1"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: COMBAT & CORE LAB -->
+    <section id="tab-combat" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Core Selector & Specs -->
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-semibold">Subatomic Core Inspector (V7 Canon)</h2>
+            <div class="flex flex-wrap gap-1.5" id="core-buttons"></div>
+          </div>
+          <div id="core-detail" class="space-y-3 text-xs"></div>
+        </div>
+
+        <!-- Interactive Ionic Stabilization Simulator -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+          <h2 class="text-base font-semibold">Ionic Stabilization Simulator</h2>
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-[var(--muted-foreground)]">Protons (The Nucleus)</span>
+              <span id="sim-protons-label" class="font-mono font-semibold">5 / 10 P+</span>
+            </div>
+            <div id="sim-protons-bar" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between items-center">
+              <label for="sim-ion-slider" class="text-[var(--muted-foreground)]">Ion Concentration (Conductivity)</label>
+              <span id="sim-ion-val" class="font-mono font-semibold">85%</span>
+            </div>
+            <input id="sim-ion-slider" type="range" min="0" max="100" value="85" class="w-full accent-[var(--primary)]" />
+            <div id="sim-excited-badge" class="p-2 rounded-lg border text-xs font-medium"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button id="btn-sim-hit" class="px-3 py-2 rounded-lg bg-[var(--error)]/15 text-[var(--error)] border border-[var(--error)]/30 font-medium cursor-pointer hover:opacity-90">Take Hit (Ionize)</button>
+            <button id="btn-sim-fusion" class="px-3 py-2 rounded-lg bg-[var(--success)]/15 text-[var(--success)] border border-[var(--success)]/30 font-medium cursor-pointer hover:opacity-90">Fusion (-33% Ion)</button>
+            <button id="btn-sim-purge" class="px-3 py-2 rounded-lg bg-[var(--warning)]/15 text-[var(--warning)] border border-[var(--warning)]/30 font-medium cursor-pointer hover:opacity-90">Field Purge (5s / -33%)</button>
+            <button id="btn-sim-bench" class="px-3 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer hover:opacity-90">Workbench Reset</button>
+          </div>
+          <p id="sim-log" class="text-xs text-[var(--muted-foreground)] italic min-h-[2.5rem]"></p>
+        </div>
+      </div>
+
+      <!-- Baseline Combat Systems -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+          <div class="font-semibold text-sm">Tungsten Pile-Driver (Melee)</div>
+          <p class="text-[var(--muted-foreground)]">Left forearm hydraulic ram. 4-way strikes + Airborne <strong>Pogo</strong> (75% jump bounce, resets air-dash, nudges Plasma Bubbles). Yields <strong>+5% Ion</strong> (+8% Excited) &amp; +35% dmg / +50% stagger in Excited State.</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+          <div class="font-semibold text-sm">Magnetic Slip-Step (Dash)</div>
+          <p class="text-[var(--muted-foreground)]">4.2m surge with 150ms i-frames, 0% Ion cost, <strong>1.20s cooldown</strong> (halved to <strong>0.60s</strong> with Cathode-Ray). Audible whine alerts Crypts hunters &amp; pings Marshes leviathans.</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-1.5">
+          <div class="font-semibold text-sm">Lenz Parry (Magnetic Polarity Repulse)</div>
+          <p class="text-[var(--muted-foreground)]">9-frame (150ms) active window; 22-frame whiff penalty. Negates damage, staggers melee/reflects projectiles at 1.5x, and injects <strong>+12% Ion</strong>. Cannot parry Singularity reality-tears.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 9-ZONE WORLD MAP -->
+    <section id="tab-world" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <h2 class="text-base font-semibold">The Basin Complex (Vertical Strata)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Select any stratum zone to inspect its horror threat, bosses, and gates.</p>
+          <div id="zone-list" class="space-y-1.5 pt-1"></div>
+        </div>
+        <div id="zone-detail" class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ABILITIES & GATES -->
+    <section id="tab-abilities" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-1.5" id="ability-filters">
+          <button data-abcat="all" class="ab-filter px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">All (24)</button>
+          <button data-abcat="start" class="ab-filter px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer bg-[var(--sidebar)] border border-[var(--card-border)]">Starting Kit (7)</button>
+          <button data-abcat="core" class="ab-filter px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer bg-[var(--sidebar)] border border-[var(--card-border)]">Subatomic Cores (4)</button>
+          <button data-abcat="chassis" class="ab-filter px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer bg-[var(--sidebar)] border border-[var(--card-border)]">Chassis Abilities (7)</button>
+          <button data-abcat="overclock" class="ab-filter px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer bg-[var(--sidebar)] border border-[var(--card-border)]">Overclocks (6)</button>
+        </div>
+        <input id="ability-search" type="search" placeholder="Filter abilities..." class="px-3 py-1.5 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] text-xs w-full sm:w-56" />
+      </div>
+      <div id="ability-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- TAB 5: BESTIARY & BOSSES -->
+    <section id="tab-bestiary" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-1.5">
+          <button data-btype="all" class="best-filter px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">All (35)</button>
+          <button data-btype="boss" class="best-filter px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer bg-[var(--sidebar)] border border-[var(--card-border)]">Bosses &amp; Secret (11)</button>
+          <button data-btype="enemy" class="best-filter px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer bg-[var(--sidebar)] border border-[var(--card-border)]">Common &amp; Elite (24)</button>
+        </div>
+        <input id="bestiary-search" type="search" placeholder="Search enemy, boss, or Core counter..." class="px-3 py-1.5 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] text-xs w-full sm:w-64" />
+      </div>
+      <div id="bestiary-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- TAB 6: HORROR, NPCS & RELAYS -->
+    <section id="tab-horror" class="tab-panel hidden space-y-5">
+      <!-- Analog Resonance Drift Preview -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold">Analog Resonance Drift &amp; "Tap the Glass"</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">ISO-08 is immune to digital glitching. In The Singularity Cradle, The Null Point warps physical needles, CRT phosphor, and plumb-lines.</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="btn-drift" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--warning)]/15 text-[var(--warning)] border border-[var(--warning)]/30 cursor-pointer">Simulate Cradle Drift</button>
+            <button id="btn-tap-glass" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Tap the Glass (Recalibrate)</button>
+          </div>
+        </div>
+        <div id="drift-readout" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">Conductivity Needle</div>
+            <div id="drift-needle" class="font-mono text-sm font-semibold mt-0.5">82% (EXCITED)</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">Nucleus Phosphor</div>
+            <div id="drift-phosphor" class="font-mono text-sm font-semibold mt-0.5">6 P+ Stable</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">Plumb-Line Vector</div>
+            <div id="drift-plumb" class="font-mono text-sm font-semibold mt-0.5">1.0G Downward</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Surviving NPCs -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h2 class="text-base font-semibold">Surviving Enclaves, NPCs &amp; Moral Dilemmas</h2>
+        <div id="npc-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+      </div>
+
+      <!-- Analog Relays Switchboard -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold">Analog Relays Switchboard (4A–8A + 2A Overclock)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Click relays to test Amperage Load. Exceeding 8A triggers +30% Acoustic/EM Signatures &amp; +25% Nuclear Jitter.</p>
+          </div>
+          <div id="relay-load-badge" class="px-3 py-1.5 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] font-mono text-xs font-semibold">Load: 0A / 8A</div>
+        </div>
+        <div id="relay-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // --- DATA ---
+    const isoUnits = [
+      { id: "ISO-00", name: "The Unstable Prototype", arch: "Pre-series unshielded furnace", loc: "Sub-Zero Test Vault (below Zone 9)", fate: "Too volatile to govern; sealed away by Dr. Aris Thorne. Optional Secret Super-Boss cycling all 4 Core profiles.", yield: "'Maker's Override' Secret Epilogue Addendum + Unshielded Core Chassis." },
+      { id: "ISO-01", name: "The Cold Frame", arch: "Lead-plated digital prototype", loc: "Zone 2: Lead-Lined Crypts (Outer Airlock)", fate: "Ambient entropic tunneling caused instant digitized glitching; clawed off its own faceplate.", yield: "Analog-immunity lore log + Conductivity Capacitor #1." },
+      { id: "ISO-02", name: "The Clockwork Mute", arch: "Pure analog clockwork (no organic tissue)", loc: "Zone 2: Lead-Lined Crypts (Listening Post)", fate: "Proved analog immunity, but couldn't throttle its loud mechanical hum against blind acoustic hunters.", yield: "Acoustic Dampener ('Dead-Idle Baffle') + acoustic-threat log." },
+      { id: "ISO-03", name: "The Leaked Vessel", arch: "Early high-output containment hybrid", loc: "Zone 4: Condenser Spires (Telemetry Deck)", fate: "Containment crack triggered Thorne's exile from Vault-04 and fused organic waste into its pistons. Major Boss.", yield: "Cathode-Ray Core." },
+      { id: "ISO-04", name: "The Weeping Vessel", arch: "First bio-mechanical hybrid (volunteer graft)", loc: "Zone 5: Heavy Water Marshes (Sunken Basin)", fate: "Unbuffered Paradox Core let The Null Point persuade it; pulled its own pins and dissolved willingly.", yield: "First Null Point seduction log + Conductivity Capacitor #2." },
+      { id: "ISO-05", name: "The Overclocked Ghost", arch: "Thin-plated high-speed Beta prototype", loc: "Zone 5: Heavy Water Marshes (Sluice-Works)", fate: "Over-pushed Excited State and suffered cascading Ionization, tearing itself to pieces.", yield: "Solenoid Tether ('Flux Grapple') + Cathode-Ray warning notes." },
+      { id: "ISO-06", name: "The Bloated Siphon", arch: "Continuous Gamma-spectrum prototype", loc: "Zone 6: Isotopic Conservatory (Wing-G)", fate: "Disabled Fusion drove it feral; Thorne impaled it with a lead harpoon, and Conservatory flora fused around it. Major Boss.", yield: "Gamma-Scythe Core." },
+      { id: "ISO-07", name: "The Hollow Meridian", arch: "Maren-cultured Ampoule (no Dampening Governor)", loc: "Zone 9: Singularity Cradle (Threshold)", fate: "Accompanied Thorne to the Cradle, heard The Null Point, and turned on him. 4-Core Mirror Boss + Mercy-Purge vs. Share Fusion choice.", yield: "Maker's Paradox Stabilizer + 1 Max Proton (+ Relay or Finale Bridge assist)." },
+      { id: "ISO-08", name: "The Stability Bot", arch: "Maren-cultured Ampoule + Dampening Governor", loc: "Zone 1: Enclave Zero (Stasis Cradle)", fate: "Awakens in Year 107 when outer seals corrode. Protagonist.", yield: "Playable Vessel." }
+    ];
+
+    const cores = [
+      { id: "alpha", name: "Alpha-Emitter Core", role: "Heavy Tank", loc: "Zone 2 (The Stethoscope)", weapon: "7-pellet atomic shotgun (0–7.5m), massive kinetic knockback, shatters physical/chitin shields. Compressed Slug charge.", buff: "-15% physical impact damage (85 Cohesion Stress); immune to stagger & knockback.", debuff: "-15% movement speed; jumping consumes minor Ion Concentration (4% per jump) for stabilization thrusters.", gate: "Shatters rusted, lead-shielded blast doors.", sig: "Acoustic: Extreme (95–100 dB) | EM: Low" },
+      { id: "cathode", name: "Cathode-Ray Core", role: "Glass Cannon / Speedster", loc: "Zone 4 (ISO-03 'The Leaked Vessel')", weapon: "Infinite-range hit-scan electron laser; charged shot pierces multiple lined-up targets & thin metallic obstructions.", buff: "+20% baseline movement speed; evasion dash cooldown halved (1.20s -> 0.60s).", debuff: "Violently loses 2 Protons on hit instead of 1; Nuclear Jitter lasts 2x longer (0.56s).", gate: "Fires into dead old-world terminals from long range to override locks & activate elevators.", sig: "Acoustic: Moderate Whine | EM: Extreme (Alerts Leviathans)" },
+      { id: "gamma", name: "Gamma-Scythe Core", role: "DoT / Siphon", loc: "Zone 6 (ISO-06 'The Bloated Siphon')", weapon: "Silent (0 dB), invisible EM wave piercing solid terrain & organic shields (11m). Applies stacking Molecular Decay (up to 5 stacks).", buff: "Afflicted enemies continuously shed Anions while alive; magnetically siphoned mid-combat (even through walls).", debuff: "Fusion healing is completely DISABLED; Excited State drains 2x faster (-7.0%/sec).", gate: "Dissolves toxic, radioactive organic doorway barriers.", sig: "Acoustic: Silent (0 dB) | EM: Low" },
+      { id: "isotope", name: "Isotope-Chamber Core", role: "Tactical Trapper", loc: "Zone 8 (The Synchrotron Maw)", weapon: "Launches hovering Plasma Bubble proximity mines (2 active baseline; 3 with Overclock). Shooting own bubble triggers 6.5m Fission Blast.", buff: "Exponentially increases radius (3.5m -> 8.5m) and output (3x) of Radioactive Decay AOE.", debuff: "Self-damage vulnerability: Fission Blasts within 4.0m eject ISO-08's own Protons.", gate: "Shatters hyper-dense singularity rubble & multi-point fission locks.", sig: "Acoustic: High on Blast | EM: Plasma Bubbles act as Leviathan Decoys" }
+    ];
+
+    const zones = [
+      { str: "+1 / +2", name: "7. The Ash-Choked Megalopolis", v7: false, boss: "Surface Fallout Gauntlet", reward: "Containment Blink + Broadcast Spire Key", hazard: "Entropic Fallout Squalls (rapid Ionization outside shelters) & wind-whipped skybridges.", benches: "Metro Entrance Kiosk, The Civic Vault", links: "Condenser Spires (Cathode Gantry), Isotopic Conservatory (Sky-Lift), Cyclotron Vaults (Drop-Shaft)" },
+      { str: "-1 to +1", name: "4. The Condenser Spires", v7: false, boss: "Mini-Boss 2: Centrifuge Matriarch & Boss 2: ISO-03", reward: "Mag-Clamps (+1 P+) & Cathode-Ray Core", hazard: "Oscillating superheated radioactive steam updrafts & vertical wind shear.", benches: "Mid-Shaft Valve Station, Telemetry Deck Airlock", links: "Enclave Zero (Alpha Door), Sub-Rail Arteries (Elevator), Heavy Water Marshes, Megalopolis" },
+      { str: "0", name: "5. The Heavy Water Marshes", v7: true, boss: "Boss 3: Chernobylia, The Deuterium Leviathan", reward: "Solenoid Tether (ISO-05), Deuterium Seal, +1 P+ & Sump Key", hazard: "Rapid Ionization off safe pilings; glowing leviathans track Electrical Signature (>80% Excited = beacon).", benches: "Aqueduct Outfall Shed, Barge Deuterium-IV Bridge", links: "Condenser Spires, Sub-Rail Arteries (Alpha Door / Drawbridge), Isotopic Conservatory (Gamma Sump)" },
+      { str: "-1 / -2", name: "6. The Isotopic Conservatory", v7: false, boss: "Boss 4: ISO-06 'The Bloated Siphon'", reward: "Gamma-Scythe Core", hazard: "Kinetic-reactive crystalline flora & Vitreous Spore-Clouds (drain Ion Concentration on loud blasts).", benches: "Botanical Airlock, Radiology Decontamination Bay", links: "Enclave Zero (Alpha+Gamma), Sub-Rail Arteries (Tram), Marshes (Sump), Megalopolis (Sky-Lift)" },
+      { str: "-2", name: "1. Enclave Zero: The Maker's Foundry", v7: false, boss: "Tutorial / Brownout Scavengers", reward: "Starting Kit (7 Baseline Systems)", hazard: "45s Brownout Cycles plunging outer wings into red emergency lighting.", benches: "The Maker's Bench (Central Hub)", links: "Lead-Lined Crypts (Open), Sub-Rail Arteries (Open), Condenser Spires (Alpha), Conservatory (Alpha+Gamma)" },
+      { str: "-2.5", name: "3. The Sub-Rail Arteries", v7: false, boss: "Mini-Boss 1: The Slag-Kiln Amalgam", reward: "Lead-Anchor Dive + Mag-Lev Fast Travel", hazard: "Ghost-Current Surges along exposed rails & crushing pressure bulkheads.", benches: "Foundry Junction Ticket Booth, Cyclotron Terminus Control", links: "Connects Enclave Zero, Crypts, Spires, Marshes, Conservatory, and Cyclotron Vaults" },
+      { str: "-3", name: "2. The Lead-Lined Crypts", v7: true, boss: "Boss 1: The Stethoscope", reward: "Acoustic Dampener (ISO-02) & Alpha-Emitter Core", hazard: "Pitch darkness (Arc Lamp battery tension) & blind acoustic hunters tracking engine hum.", benches: "Airlock Vestibule, The Reliquary Alcove", links: "Enclave Zero (Open), Sub-Rail Arteries (Alpha), Cyclotron Vaults (Gamma + Isotope)" },
+      { str: "-4", name: "8. The Cyclotron Vaults", v7: false, boss: "Boss 5: The Synchrotron Maw", reward: "Isotope-Chamber Core + 3 Ring Seals", hazard: "10-second runaway Magnetic Pulses yanking ISO-08's tungsten chassis toward live coils.", benches: "Cargo Lift Reception, Aperture Staging Bunker", links: "Sub-Rail Arteries, Lead-Lined Crypts, Megalopolis Drop-Shaft, Singularity Cradle (Breach Aperture)" },
+      { str: "-5 / -6", name: "9. The Singularity Cradle (+ Sub-Zero Vault)", v7: true, boss: "ISO-07, Event Chorister, The Null Point & Secret ISO-00", reward: "Polarity Inverter (+1 P+) & Endgame Triad", hazard: "Frozen time, gravity reversals, Null Point voice intrusions & Analog Resonance Drift.", benches: "The Threshold Anchor, The Maker's Last Camp", links: "Cyclotron Vaults (Breach Aperture) & Secret Drop to Sub-Zero Test Vault (ISO-00)" }
+    ];
+
+    const abilities = [
+      { cat: "start", name: "Analog Servo Locomotion & Idle-Choke", src: "Zone 1 (Pre-installed)", change: "Tungsten-lead boots, pendulum balance gauge, shuttered crouch louvers.", effect: "Baseline move/jump + stationary crouch-muffling (Idle-Choke) to lower acoustic hum." },
+      { cat: "start", name: "Standard Particle Blaster", src: "Zone 1 (Pre-installed)", change: "Right forearm ribbed tungsten barrel with vacuum tubes.", effect: "Semi-auto unfiltered particle bolts; detonates Isotope-Chamber Plasma Bubbles." },
+      { cat: "start", name: "Tungsten-Halogen Arc Lamp", src: "Zone 1 (Pre-installed)", change: "Shoulder halogen lamp + dorsal Auxiliary Lead-Acid Battery.", effect: "Blackout (0% drain), Low-Beam (safe), High-Beam UV-Arc (reveals chalk secrets, alerts hunters)." },
+      { cat: "start", name: "Ionic Fusion & Radioactive Decay", src: "Zone 1 (Pre-installed)", change: "Chest slats open; magnetic arc pulls Anions into Empty Shells.", effect: "Hold 1.4s + 33% Ion to restore 1 Proton. Hit mid-heal = Radioactive Decay AOE + permanent -1 Proton." },
+      { cat: "start", name: "Tungsten Pile-Driver", src: "Zone 1 (Pre-installed)", change: "Left forearm hydraulic ram with brass recoil pistons.", effect: "4-way melee + Airborne Pogo (+5% Ion, +8% Excited). Augmented impact & shockwave >80% Ion." },
+      { cat: "start", name: "Magnetic Slip-Step", src: "Zone 1 (Pre-installed)", change: "Twin dorsal electromagnetic vents.", effect: "4.2m dash, 150ms i-frames, 1.20s CD (0.60s w/ Cathode-Ray). Audible/EM stealth trade-off." },
+      { cat: "start", name: "Magnetic Polarity Repulse (Lenz Parry)", src: "Zone 1 (Pre-installed)", change: "Left wrist copper induction rings flash amber-blue.", effect: "9f parry window (22f whiff). Negates hit, staggers/reflects 1.5x, +12% Ion. Fails on reality-tears." },
+      { cat: "core", name: "Alpha-Emitter Core", src: "Zone 2 (The Stethoscope)", change: "Heavy lead shoulder ballast + flared blunderbuss barrel.", effect: "Atomic shotgun, -15% phys dmg, stagger immune, -15% speed, Ion jump cost. Breaks blast doors." },
+      { cat: "core", name: "Cathode-Ray Core", src: "Zone 4 (ISO-03)", change: "Exposed spinal copper coils + needle-thin rail.", effect: "Hit-scan piercing laser, +20% speed, 0.5x dash CD, -2 Protons on hit, 2x Jitter. Powers terminals." },
+      { cat: "core", name: "Gamma-Scythe Core", src: "Zone 6 (ISO-06)", change: "Tuning-fork emitter; Fusion chest shutters clamp shut.", effect: "0 dB wall-piercing Molecular Decay + live Anion siphon; Fusion disabled; 2x Excited drain. Melts organic barriers." },
+      { cat: "core", name: "Isotope-Chamber Core", src: "Zone 8 (Synchrotron Maw)", change: "Four-petal iris + swirling leaded-glass forearm sphere.", effect: "2 Plasma Bubbles (3 w/ Overclock) + 6.5m Fission Blast; 3x Radioactive Decay; self-damage if close." },
+      { cat: "chassis", name: "Acoustic Dampener ('Dead-Idle Baffle')", src: "Zone 2 (ISO-02)", change: "Vulcanized rubber-lead ankle skirts + dB needle.", effect: "Upgrades Idle-Choke to 90%-suppressed stealth movement; pairs with 0 dB Gamma-Scythe." },
+      { cat: "chassis", name: "Lead-Anchor Dive ('Baryon Slam')", src: "Zone 3 (Slag-Kiln Amalgam)", change: "Dorsal cylindrical lead counterweight.", effect: "Airborne downward slam (10% Ion) shattering concrete floor grates; loudest acoustic spike." },
+      { cat: "chassis", name: "Electromagnetic Mag-Clamps", src: "Zone 4 (Centrifuge Matriarch)", change: "Horseshoe electromagnets on boots & forearm.", effect: "Wall-cling & Wall-Jump on ferrous vertical surfaces; spikes EM signature on wet pilings." },
+      { cat: "chassis", name: "Solenoid Tether ('Flux Grapple')", src: "Zone 5 (ISO-05)", change: "Forearm rotary winch with braided tungsten wire.", effect: "Grapples magnetic anchors & staggered foes across wide Marshes chasms; 1.5s CD." },
+      { cat: "chassis", name: "Deuterium Seal", src: "Zone 5 (Pump Station)", change: "Corrugated neck/joint gaskets + twin dorsal scrubbers.", effect: "Cuts Marshes Ionization by 85% & enables heavy-water wading/diving into Zone 6." },
+      { cat: "chassis", name: "Containment Blink", src: "Zone 7 (Tunneling Lab)", change: "Three floating dorsal copper-tungsten halo rings.", effect: "15% Ion phase-shift through laser grids, phase-walls, and attacks (3.0s CD)." },
+      { cat: "chassis", name: "Polarity Inverter", src: "Zone 9 (Maker's Forward Rig)", change: "Sternum-mounted brass-tungsten gyroscope + plumb dial.", effect: "Inverts personal gravity (walk on ceilings) & resists Null Point room-wide gravity flips." },
+      { cat: "overclock", name: "Depleted-Tungsten Choke", src: "Zone 2 Armory (Lead-Anchor)", change: "Flared dark-tungsten Alpha muzzle brake.", effect: "Tightens spread 35% when braced; -30% Alpha jump-thruster Ion cost." },
+      { cat: "overclock", name: "Supercooled Cathode Filament", src: "Zone 4 Flooded Substation", change: "Frosted brass coolant tube on needle-rail.", effect: "-35% Cathode charge time; charged beams ricochet once off mirror-steel." },
+      { cat: "overclock", name: "Isotopic Resonance Coil", src: "Zone 6 Sealed Annex", change: "Triple-ring copper resonator.", effect: "+30% Anion siphon rate, +2 Molecular Decay stacks, Excited drain 2x -> 1.5x." },
+      { cat: "overclock", name: "Delayed Breeder Fuse", src: "Zone 9 Inner Vault", change: "Dual-chambered leaded glass sphere.", effect: "Raises active Plasma Bubble limit from 2 to 3; -20% self-damage radius." },
+      { cat: "overclock", name: "Halide Arc-Lamp Booster", src: "Zone 2 Watchtower (Mag-Clamps)", change: "Parabolic brass lamp reflector.", effect: "+40% battery life; double-tap triggers Arc-Strobe (25% battery) stunning photophobic foes." },
+      { cat: "overclock", name: "Workbench Stabilizer Coil", src: "Zone 1 Sealed Annex (Blink)", change: "Polished copper knee grounding spike.", effect: "2x Workbench stability buff duration; 1-hit deflection shimmer after surviving a 5s Field Purge." }
+    ];
+
+    const bestiary = [
+      { type: "boss", zone: "Zone 2", name: "Boss 1: The Stethoscope", clade: "Resonant Apex", counter: "Baseline Blaster + Arc Lamp + Acoustic Dampener", reward: "Alpha-Emitter Core" },
+      { type: "boss", zone: "Zone 3", name: "Mini-Boss 1: The Slag-Kiln Amalgam", clade: "Amalgam", counter: "Alpha-Emitter (shield shatter + knockback immune)", reward: "Lead-Anchor Dive" },
+      { type: "boss", zone: "Zone 4", name: "Mini-Boss 2: The Centrifuge Matriarch", clade: "Amalgam", counter: "Alpha-Emitter + Pile-Driver Pogo", reward: "Mag-Clamps + 1 Max Proton" },
+      { type: "boss", zone: "Zone 4", name: "Boss 2: ISO-03 'The Leaked Vessel'", clade: "Failed Vessel", counter: "Alpha-Emitter (interrupt Fusion) + Mag-Clamps", reward: "Cathode-Ray Core" },
+      { type: "boss", zone: "Zone 5", name: "Boss 3: Chernobylia, The Deuterium Leviathan", clade: "Deuteroid", counter: "Cathode-Ray + Solenoid Tether + Deuterium Seal", reward: "+1 Max Proton & Sump Key" },
+      { type: "boss", zone: "Zone 6", name: "Boss 4: ISO-06 'The Bloated Siphon'", clade: "Failed Vessel", counter: "Alpha-Emitter / Cathode-Ray (shatter spore-bulbs)", reward: "Gamma-Scythe Core" },
+      { type: "boss", zone: "Zone 8", name: "Boss 5: The Synchrotron Maw", clade: "Phase-Lattice", counter: "Alpha (polarity), Gamma (coils), Cathode (Prisms)", reward: "Isotope-Chamber Core + 3 Ring Seals" },
+      { type: "boss", zone: "Zone 9", name: "Boss 6: ISO-07 'The Hollow Meridian'", clade: "Failed Vessel", counter: "All 4 Cores + Workbench Realignment / Shoot ISO-07's Bubbles", reward: "Paradox Stabilizer + 1 P+ (Mercy/Share)" },
+      { type: "boss", zone: "Zone 9", name: "Mini-Boss 3: The Event Chorister", clade: "Phase-Lattice", counter: "Cathode / Gamma + Polarity Inverter + Blink", reward: "Resonant Key-Shard + Overdrive Capacitor" },
+      { type: "boss", zone: "Zone 9", name: "Final Boss: The Null Point (Zero-Point Heart)", clade: "Singularity", counter: "All 4 Cores + Field Purge timing + Polarity Inverter", reward: "Endings A, B, or C" },
+      { type: "boss", zone: "Secret (-6)", name: "Secret Super-Boss: ISO-00 'The Unstable Prototype'", clade: "Failed Vessel", counter: "All 4 Cores + 10 Protons + Pitch-black Lamp discipline", reward: "Maker's Override Epilogue + Unshielded Toggle" },
+      { type: "enemy", zone: "Zone 1/3", name: "Slag-Husk", clade: "Solute", counter: "Alpha-Emitter pack clear / Pile-Driver", reward: "8% Ion" },
+      { type: "enemy", zone: "Zone 1/3/7", name: "Rebar Amalgam", clade: "Amalgam", counter: "Alpha shatter / Gamma wall-pierce", reward: "22% Ion" },
+      { type: "enemy", zone: "Zone 1/3", name: "Cherenkov Midge-Swarm", clade: "Phase-Lattice", counter: "Alpha spread / Isotope Plasma Bubble", reward: "12% Ion (drains 15% on touch)" },
+      { type: "enemy", zone: "Zone 3/7", name: "Lead-Bellied Scavenger (Elite)", clade: "Amalgam", counter: "Cathode Slip-Step / Isotope mine trap", reward: "45% Ion" },
+      { type: "enemy", zone: "Zone 2", name: "Tympanic Crawler", clade: "Resonant", counter: "Acoustic Dampener / 0 dB Gamma-Scythe", reward: "16% Ion" },
+      { type: "enemy", zone: "Zone 2", name: "Tuning-Fork Shrieker", clade: "Resonant", counter: "0 dB Gamma-Scythe / Cathode snipe", reward: "15% Ion (room alarm)" },
+      { type: "enemy", zone: "Zone 2", name: "Bunker-Lung", clade: "Solute / Resonant", counter: "Gamma-Scythe / Isotope mine sucked into inhale", reward: "24% Ion" },
+      { type: "enemy", zone: "Zone 2", name: "The Bone-Geiger (Elite)", clade: "Resonant", counter: "Idle-Choke <80% Ion / Gamma-Scythe", reward: "60% Ion (tracks Excited hum)" },
+      { type: "enemy", zone: "Zone 4", name: "Centrifuge Husk", clade: "Amalgam", counter: "Cathode lance / Gamma-Scythe", reward: "20% Ion" },
+      { type: "enemy", zone: "Zone 6", name: "Hazard-Suit Dissolvent", clade: "Solute", counter: "Alpha knockback / Cathode pop", reward: "25% Ion (death rupture)" },
+      { type: "enemy", zone: "Zone 4/7", name: "Oscilloscope Stalker", clade: "Amalgam / Lattice", counter: "Cathode snipe / Lenz Parry", reward: "22% Ion" },
+      { type: "enemy", zone: "Zone 6/7", name: "Containment Warden (Elite)", clade: "Amalgam", counter: "Gamma-Scythe / Alpha hinge-break", reward: "50% Ion" },
+      { type: "enemy", zone: "Zone 5", name: "Deuterium Leech", clade: "Deuteroid", counter: "Alpha blast / Isotope mine", reward: "10% Ion (steals 10%/s)" },
+      { type: "enemy", zone: "Zone 5", name: "Sludge-Pylon", clade: "Deuteroid", counter: "Cathode high-ground snipe / Gamma", reward: "25% Ion" },
+      { type: "enemy", zone: "Zone 5", name: "Cherenkov Skimmer", clade: "Deuteroid", counter: "Alpha knockback immune / Cathode", reward: "20% Ion" },
+      { type: "enemy", zone: "Zone 5", name: "Benthic Siphon-Wyrm (Elite)", clade: "Deuteroid", counter: "Cathode speed / Isotope whirlpool trap", reward: "55% Ion (tracks EM)" },
+      { type: "enemy", zone: "Zone 8", name: "Coil-Wraith", clade: "Phase-Lattice", counter: "Cathode snipe / Isotope rail-mine", reward: "24% Ion" },
+      { type: "enemy", zone: "Zone 8", name: "Superconducting Golem", clade: "Amalgam / Lattice", counter: "Alpha pull immune / Gamma-Scythe", reward: "35% Ion" },
+      { type: "enemy", zone: "Zone 8", name: "Positron Prism", clade: "Phase-Lattice", counter: "Charged Cathode / Gamma-Scythe", reward: "22% Ion" },
+      { type: "enemy", zone: "Zone 8", name: "Cyclotron Weaver (Elite)", clade: "Phase-Lattice", counter: "Cathode dash / Isotope Fission clear", reward: "55% Ion" },
+      { type: "enemy", zone: "Zone 9", name: "Null-Echo", clade: "Phase-Lattice", counter: "Isotope mine / Gamma-Scythe", reward: "25% Ion (triggers Drift)" },
+      { type: "enemy", zone: "Zone 9", name: "Graviton Husk", clade: "Solute / Lattice", counter: "Cathode snipe / Polarity Inverter", reward: "28% Ion" },
+      { type: "enemy", zone: "Zone 9", name: "Stillness Choir", clade: "Phase-Lattice", counter: "Gamma counter-siphon / Cathode pierce", reward: "35% Ion" },
+      { type: "enemy", zone: "Zone 9", name: "Unbound Seraph (Elite)", clade: "Phase-Lattice", counter: "All-Core Field Purge mastery", reward: "65% Ion" }
+    ];
+
+    const npcs = [
+      { name: "Archivist Mara Vance & Kael (Vault-09)", loc: "Zone 2 Upper Perimeter", dilemma: "Divert Thorne's tungsten filter to save Vault-09's failing air-scrubbers vs. leave it powering Thorne's Cradle schematic beacon." },
+      { name: "Brother Caelum & The Quiet Choir", loc: "Zone 5 Marshes Chapel", dilemma: "Shut down 3 humming cooling towers (calms Marshes EM, worsens Cradle Drift) vs. overload them (drives back mist, breaks Caelum)." },
+      { name: "Vex-4 ('The Tin-Smith') & Scrap-Siphons", loc: "Zone 5 Suspended Gantry", dilemma: "Give Superconducting Coil for Vex-4's ration-vault arc-cannon (floods Mud-Larks' culverts) vs. stabilize the children's pilings." },
+      { name: "Dr. Henrik Solis ('The Iron Lung')", loc: "Zone 6 Conservatory Deck", dilemma: "Descendant of Chancellor Vesper Solis. After recovering ISO-01..07 Black-Box Discs: vent his lung in mercy vs. overcharge it with your Paradox Core (-1 Max Proton temporarily)." },
+      { name: "Elias the Pale Scribe & Chalk-Walkers", loc: "Transitional Airlocks", dilemma: "Clear Entropic nests blocking Sub-Rail & Spires airlocks before entering the Cradle so the blinded guides reach Vault-09 safely." },
+      { name: "ISO-07 ('The Hollow Meridian')", loc: "Zone 9 Threshold (Post-Duel)", dilemma: "Pinned beneath a monolith after your 4-Core mirror duel: Mercy-Purge (Prototype Containment Relay) vs. Share Fusion (100% Ion + 2 P+ so ISO-07 braces a finale gravity-bridge)." }
+    ];
+
+    const relays = [
+      { name: "Tungsten Baffle", amp: 1, desc: "-40% Nuclear Jitter duration." },
+      { name: "Lead-Glass Shunt", amp: 2, desc: "Ionization Empty Shell repulses melee." },
+      { name: "Volatile Capacitor", amp: 3, desc: "+35% Radioactive Decay dmg; 1st kill spares extra Proton." },
+      { name: "Inductive Siphon Coil", amp: 1, desc: "+40% Anion siphon radius through thin terrain." },
+      { name: "Quick-Fuse Solenoid", amp: 2, desc: "-25% Fusion time; +20 dB acoustic whine." },
+      { name: "Half-Life Bleeder", amp: 2, desc: "-30% Excited State passive ion leak." },
+      { name: "Recoil Dampener", amp: 2, desc: "-50% Alpha jump Ion cost; -10% knockback." },
+      { name: "Dielectric Surge Protector", amp: 3, desc: "Every 45s, Cathode hit loses 1 P+ instead of 2." },
+      { name: "Resonant Harmonics", amp: 2, desc: "Molecular Decay stacks faster +20% Anions; 30 dB audible." },
+      { name: "Containment Mesh", amp: 2, desc: "-35% Fission Blast self-dmg radius; stronger EM decoy." },
+      { name: "Felt Piston Mufflers", amp: 2, desc: "-40% movement & idle Acoustic Signature." },
+      { name: "Faraday Grounding Strap", amp: 2, desc: "-35% Marshes EM Signature; halves Cradle Drift." }
+    ];
+
+    // --- TABS ---
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--sidebar)]';
+        });
+        btn.className = 'tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]';
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    // --- ISO LINEAGE ---
+    const isoGrid = document.getElementById('iso-grid');
+    const isoDetail = document.getElementById('iso-detail');
+    function renderIso(idx) {
+      isoGrid.innerHTML = isoUnits.map((u, i) => `
+        <button onclick="renderIso(${i})" class="p-2 rounded-lg text-left border cursor-pointer transition-colors ${i === idx ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--sidebar)] border-[var(--card-border)] hover:border-[var(--primary)]'}">
+          <div class="font-mono text-xs font-bold">${u.id}</div>
+          <div class="text-xs truncate opacity-90">${u.name}</div>
+        </button>
+      `).join('');
+      const u = isoUnits[idx];
+      isoDetail.innerHTML = `
+        <div class="font-semibold text-sm">${u.id} — "${u.name}"</div>
+        <div><span class="text-[var(--muted-foreground)]">Architecture:</span> ${u.arch}</div>
+        <div><span class="text-[var(--muted-foreground)]">Location:</span> ${u.loc}</div>
+        <div><span class="text-[var(--muted-foreground)]">Outcome:</span> ${u.fate}</div>
+        <div><span class="text-[var(--muted-foreground)]">Gameplay Yield:</span> <strong>${u.yield}</strong></div>
+      `;
+    }
+    window.renderIso = renderIso;
+    renderIso(8);
+
+    // --- CORE INSPECTOR ---
+    const coreBtns = document.getElementById('core-buttons');
+    const coreDetail = document.getElementById('core-detail');
+    let activeCoreId = 'alpha';
+    function renderCore(id) {
+      activeCoreId = id;
+      coreBtns.innerHTML = cores.map(c => `
+        <button onclick="renderCore('${c.id}')" class="px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer ${c.id === id ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--sidebar)] border border-[var(--card-border)]'}">${c.name.replace(' Core','')}</button>
+      `).join('');
+      const c = cores.find(x => x.id === id);
+      coreDetail.innerHTML = `
+        <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1.5">
+          <div class="flex flex-wrap justify-between gap-2">
+            <span class="font-semibold text-sm">${c.name} (${c.role})</span>
+            <span class="font-mono text-xs text-[var(--muted-foreground)]">${c.loc}</span>
+          </div>
+          <p><strong class="text-[var(--foreground)]">Blaster Function:</strong> <span class="text-[var(--muted-foreground)]">${c.weapon}</span></p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="p-3 rounded-lg bg-[var(--success)]/10 border border-[var(--success)]/30">
+            <div class="font-semibold text-[var(--success)]">Passive Buff (V7)</div>
+            <div class="mt-1 text-[var(--foreground)]">${c.buff}</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--error)]/10 border border-[var(--error)]/30">
+            <div class="font-semibold text-[var(--error)]">Passive Debuff (V7)</div>
+            <div class="mt-1 text-[var(--foreground)]">${c.debuff}</div>
+          </div>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] flex flex-col sm:flex-row sm:justify-between gap-2">
+          <div><strong>Environmental Gate:</strong> ${c.gate}</div>
+          <div class="font-mono text-[var(--muted-foreground)]">${c.sig}</div>
+        </div>
+      `;
+    }
+    window.renderCore = renderCore;
+    renderCore('alpha');
+
+    // --- IONIC SIMULATOR ---
+    let protons = 5, maxProtons = 10, decayed = 0, ion = 85;
+    const simSlider = document.getElementById('sim-ion-slider');
+    const simLog = document.getElementById('sim-log');
+    function updateSim(msg) {
+      document.getElementById('sim-ion-val').textContent = ion + '%';
+      simSlider.value = ion;
+      document.getElementById('sim-protons-label').textContent = `${protons} / ${maxProtons} P+ (${decayed} Decayed)`;
+      let dots = '';
+      for (let i = 0; i < maxProtons; i++) {
+        if (i < protons) dots += `<span class="w-4 h-4 rounded-full bg-[var(--primary)] inline-block" title="Active Proton"></span>`;
+        else if (i >= maxProtons - decayed) dots += `<span class="w-4 h-4 rounded-full bg-[var(--error)]/40 border border-[var(--error)] inline-block" title="Decayed Shell (Locked)"></span>`;
+        else dots += `<span class="w-4 h-4 rounded-full border border-[var(--muted-foreground)] inline-block" title="Empty Shell"></span>`;
+      }
+      document.getElementById('sim-protons-bar').innerHTML = dots;
+      const badge = document.getElementById('sim-excited-badge');
+      if (protons <= 0) {
+        badge.className = 'p-2 rounded-lg border text-xs font-medium bg-[var(--error)]/15 border-[var(--error)] text-[var(--error)]';
+        badge.textContent = 'STABILITY COLLAPSE (0 Protons — Game Over)';
+      } else if (ion > 80) {
+        badge.className = 'p-2 rounded-lg border text-xs font-medium bg-[var(--warning)]/15 border-[var(--warning)]/40 text-[var(--warning)]';
+        badge.textContent = `EXCITED STATE ACTIVE (>80%): +10% Speed, +10% Jump, Augmented Melee (${activeCoreId === 'gamma' ? '2x Ion Leak!' : 'Leaking Ions'})`;
+      } else {
+        badge.className = 'p-2 rounded-lg border text-xs font-medium bg-[var(--sidebar)] border-[var(--card-border)] text-[var(--muted-foreground)]';
+        badge.textContent = 'Nominal Cohesion (<=80% Ion) — Stable containment.';
+      }
+      if (msg) simLog.textContent = msg;
+    }
+    simSlider.addEventListener('input', e => { ion = +e.target.value; updateSim(); });
+    document.getElementById('btn-sim-hit').addEventListener('click', () => {
+      const loss = activeCoreId === 'cathode' ? 2 : 1;
+      protons = Math.max(0, protons - loss);
+      updateSim(`Ionization! Lost ${loss} Proton(s) + ${activeCoreId === 'cathode' ? '2x ' : ''}Nuclear Jitter.`);
+    });
+    document.getElementById('btn-sim-fusion').addEventListener('click', () => {
+      if (activeCoreId === 'gamma') { updateSim('FUSION BLOCKED: Gamma-Scythe disables Fusion healing!'); return; }
+      if (ion < 33) { updateSim('Insufficient Ion Concentration (requires 33%).'); return; }
+      if (protons >= maxProtons - decayed) { updateSim('No healable Empty Shells.'); return; }
+      ion -= 33; protons += 1;
+      updateSim('Fusion complete (-33% Ion) -> +1 Proton restored.');
+    });
+    document.getElementById('btn-sim-purge').addEventListener('click', () => {
+      const cost = Math.round(ion * 0.33);
+      ion = Math.max(0, ion - cost);
+      updateSim(`Field Purge Sequence: 5.0s vulnerable shutdown, flushed ${cost}% Ion (33% of current).`);
+    });
+    document.getElementById('btn-sim-bench').addEventListener('click', () => {
+      protons = 10; decayed = 0; ion = 85;
+      updateSim('Workbench Realignment: Decayed Shells cleared, Calibrated Cohesion active.');
+    });
+    updateSim('Adjust Ion Concentration or switch Cores to test V7 rules.');
+
+    // --- 9-ZONE WORLD MAP ---
+    const zoneList = document.getElementById('zone-list');
+    const zoneDetail = document.getElementById('zone-detail');
+    function renderZone(idx) {
+      zoneList.innerHTML = zones.map((z, i) => `
+        <button onclick="renderZone(${i})" class="w-full p-2.5 rounded-lg text-left border cursor-pointer flex items-center justify-between gap-2 ${i === idx ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--sidebar)] border-[var(--card-border)] hover:border-[var(--primary)]'}">
+          <span class="text-xs font-medium truncate">${z.name}</span>
+          <span class="font-mono text-xs shrink-0 opacity-80">Str. ${z.str}</span>
+        </button>
+      `).join('');
+      const z = zones[idx];
+      zoneDetail.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2">
+          <h3 class="text-base font-semibold">${z.name}</h3>
+          <span class="px-2 py-0.5 rounded bg-[var(--sidebar)] border border-[var(--card-border)] font-mono">${z.v7 ? 'Canonical V7 Zone' : 'Expanded Biome'} &bull; Stratum ${z.str}</span>
+        </div>
+        <div class="space-y-2">
+          <div><strong>Signature Horror Hazard:</strong> <span class="text-[var(--muted-foreground)]">${z.hazard}</span></div>
+          <div><strong>Boss / Encounter:</strong> <span class="text-[var(--muted-foreground)]">${z.boss}</span></div>
+          <div><strong>Key Unlocks:</strong> <span class="text-[var(--primary)] font-medium">${z.reward}</span></div>
+          <div><strong>Maintenance Workbenches:</strong> <span class="text-[var(--muted-foreground)]">${z.benches}</span></div>
+          <div><strong>Connected Zones:</strong> <span class="text-[var(--muted-foreground)]">${z.links}</span></div>
+        </div>
+      `;
+    }
+    window.renderZone = renderZone;
+    renderZone(4);
+
+    // --- ABILITIES ---
+    let abCat = 'all', abQuery = '';
+    function renderAbilities() {
+      const list = abilities.filter(a => (abCat === 'all' || a.cat === abCat) && (a.name.toLowerCase().includes(abQuery) || a.effect.toLowerCase().includes(abQuery)));
+      document.getElementById('ability-grid').innerHTML = list.map(a => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1.5 text-xs">
+          <div class="flex justify-between gap-2">
+            <span class="font-semibold text-sm">${a.name}</span>
+            <span class="font-mono text-[var(--muted-foreground)] shrink-0">${a.src}</span>
+          </div>
+          <div><span class="text-[var(--muted-foreground)]">Chassis Change:</span> ${a.change}</div>
+          <div><span class="text-[var(--muted-foreground)]">World &amp; Combat:</span> ${a.effect}</div>
+        </div>
+      `).join('');
+    }
+    document.querySelectorAll('.ab-filter').forEach(b => b.addEventListener('click', () => {
+      abCat = b.dataset.abcat;
+      document.querySelectorAll('.ab-filter').forEach(x => x.className = 'ab-filter px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer bg-[var(--sidebar)] border border-[var(--card-border)]');
+      b.className = 'ab-filter px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]';
+      renderAbilities();
+    }));
+    document.getElementById('ability-search').addEventListener('input', e => { abQuery = e.target.value.toLowerCase(); renderAbilities(); });
+    renderAbilities();
+
+    // --- BESTIARY ---
+    let bType = 'all', bQuery = '';
+    function renderBestiary() {
+      const list = bestiary.filter(b => (bType === 'all' || b.type === bType) && (b.name.toLowerCase().includes(bQuery) || b.counter.toLowerCase().includes(bQuery) || b.zone.toLowerCase().includes(bQuery)));
+      document.getElementById('bestiary-grid').innerHTML = list.map(b => `
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-1 text-xs">
+          <div class="flex justify-between gap-2">
+            <span class="font-semibold text-sm">${b.name}</span>
+            <span class="px-2 py-0.5 rounded bg-[var(--sidebar)] font-mono shrink-0">${b.zone}</span>
+          </div>
+          <div class="text-[var(--muted-foreground)]">Clade: ${b.clade}</div>
+          <div><strong>Counter:</strong> ${b.counter}</div>
+          <div><strong>Reward / Yield:</strong> <span class="text-[var(--primary)]">${b.reward}</span></div>
+        </div>
+      `).join('');
+    }
+    document.querySelectorAll('.best-filter').forEach(b => b.addEventListener('click', () => {
+      bType = b.dataset.btype;
+      document.querySelectorAll('.best-filter').forEach(x => x.className = 'best-filter px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer bg-[var(--sidebar)] border border-[var(--card-border)]');
+      b.className = 'best-filter px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]';
+      renderBestiary();
+    }));
+    document.getElementById('bestiary-search').addEventListener('input', e => { bQuery = e.target.value.toLowerCase(); renderBestiary(); });
+    renderBestiary();
+
+    // --- HORROR, NPCS & RELAYS ---
+    document.getElementById('btn-drift').addEventListener('click', () => {
+      document.getElementById('drift-needle').textContent = '14% (NEEDLE REVERSED!)';
+      document.getElementById('drift-phosphor').textContent = '8 P+ (2 PHANTOM GHOSTS)';
+      document.getElementById('drift-plumb').textContent = 'FALSE UPWARD CUE';
+    });
+    document.getElementById('btn-tap-glass').addEventListener('click', () => {
+      document.getElementById('drift-needle').textContent = '82% (EXCITED)';
+      document.getElementById('drift-phosphor').textContent = '6 P+ Stable';
+      document.getElementById('drift-plumb').textContent = '1.0G Downward';
+    });
+
+    document.getElementById('npc-grid').innerHTML = npcs.map(n => `
+      <div class="p-3 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] space-y-1">
+        <div class="font-semibold">${n.name} <span class="font-normal text-[var(--muted-foreground)]">(${n.loc})</span></div>
+        <p class="text-[var(--muted-foreground)]">${n.dilemma}</p>
+      </div>
+    `).join('');
+
+    const equippedRelays = new Set();
+    function renderRelays() {
+      let load = 0;
+      equippedRelays.forEach(i => load += relays[i].amp);
+      const badge = document.getElementById('relay-load-badge');
+      if (load > 10) {
+        badge.className = 'px-3 py-1.5 rounded-lg font-mono text-xs font-semibold bg-[var(--error)]/15 text-[var(--error)] border border-[var(--error)]/40';
+        badge.textContent = `Load: ${load}A / 8A (OVERLOAD > +2A!)`;
+      } else if (load > 8) {
+        badge.className = 'px-3 py-1.5 rounded-lg font-mono text-xs font-semibold bg-[var(--warning)]/15 text-[var(--warning)] border border-[var(--warning)]/40';
+        badge.textContent = `Load: ${load}A / 8A (OVERCLOCKED +${load-8}A: +30% Noise/EM)`;
+      } else {
+        badge.className = 'px-3 py-1.5 rounded-lg bg-[var(--sidebar)] border border-[var(--card-border)] font-mono text-xs font-semibold';
+        badge.textContent = `Load: ${load}A / 8A`;
+      }
+      document.getElementById('relay-grid').innerHTML = relays.map((r, i) => {
+        const on = equippedRelays.has(i);
+        return `
+          <button onclick="toggleRelay(${i})" class="p-2.5 rounded-lg text-left border cursor-pointer transition-colors ${on ? 'bg-[var(--primary)]/15 border-[var(--primary)]' : 'bg-[var(--sidebar)] border-[var(--card-border)]'}">
+            <div class="flex justify-between font-semibold"><span>${r.name}</span><span class="font-mono">${r.amp}A</span></div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">${r.desc}</div>
+          </button>
+        `;
+      }).join('');
+    }
+    window.toggleRelay = i => {
+      if (equippedRelays.has(i)) equippedRelays.delete(i);
+      else equippedRelays.add(i);
+      renderRelays();
+    };
+    renderRelays();
+  </script>
+</body>
+</html>

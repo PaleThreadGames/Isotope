@@ -31,6 +31,7 @@ public class ScuttleWartDeathPhysics : MonoBehaviour
     CircleCollider2D _rollCollider;
     bool _isDead;
     bool _hasBeenHit;
+    Vector2 _lastHitDirection;
 
     void Awake()
     {
@@ -55,12 +56,20 @@ public class ScuttleWartDeathPhysics : MonoBehaviour
 
     void OnEnable()
     {
+        _health.OnDamaged += HandleDamaged;
         _health.OnDeath += HandleDeath;
     }
 
     void OnDisable()
     {
+        _health.OnDamaged -= HandleDamaged;
         _health.OnDeath -= HandleDeath;
+    }
+
+    void HandleDamaged(DamageInfo info)
+    {
+        if (info.HitDirection.sqrMagnitude > 0.001f)
+            _lastHitDirection = info.HitDirection.normalized;
     }
 
     void HandleDeath()
@@ -119,9 +128,12 @@ public class ScuttleWartDeathPhysics : MonoBehaviour
         // Start shrinking process
         StartCoroutine(ShrinkCollider());
 
-        // Initial pop
-        _rb.AddForce(new Vector2(Random.Range(-1f, 1f), initialPopForce), ForceMode2D.Impulse);
-        _rb.AddTorque(Random.Range(-2f, 2f), ForceMode2D.Impulse);
+        // Initial pop (biased along fatal hit direction when killed by an attack)
+        float popX = Mathf.Abs(_lastHitDirection.x) > 0.01f
+            ? Mathf.Sign(_lastHitDirection.x) * Random.Range(1.5f, 2.8f)
+            : Random.Range(-1f, 1f);
+        _rb.AddForce(new Vector2(popX, initialPopForce), ForceMode2D.Impulse);
+        _rb.AddTorque(-Mathf.Sign(popX) * Random.Range(1.2f, 2.5f), ForceMode2D.Impulse);
     }
 
     IEnumerator ShrinkCollider()

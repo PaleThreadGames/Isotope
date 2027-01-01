@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 480a53c3de5061641aa9f9a605745278, type: 3}
+  m_Name: IsotopeHudSpriteLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::Isotope.UI.HUD.IsotopeHudSpriteLibrary
+  protonActive: {fileID: 633224039, guid: fefa565b53fd3824da5bb99c7d3ab8f4, type: 3}
+  protonStressed: {fileID: 769814363, guid: fefa565b53fd3824da5bb99c7d3ab8f4, type: 3}
+  protonEmpty: {fileID: 133021390, guid: fefa565b53fd3824da5bb99c7d3ab8f4, type: 3}
+  protonDecayed: {fileID: -1552372820, guid: fefa565b53fd3824da5bb99c7d3ab8f4, type: 3}
+  protonCritical: {fileID: 842143906, guid: fefa565b53fd3824da5bb99c7d3ab8f4, type: 3}
+  protonCalibratedLattice: {fileID: -943470604, guid: fefa565b53fd3824da5bb99c7d3ab8f4, type: 3}
+  protonDecayBurst: {fileID: 1199437651, guid: fefa565b53fd3824da5bb99c7d3ab8f4, type: 3}
+  protonAddFrames:
+  - {fileID: 2047469003, guid: fefa565b53fd3824da5bb99c7d3ab8f4, type: 3}
+  - {fileID: 2063850747, guid: fefa565b53fd3824da5bb99c7d3ab8f4, type: 3}
+  - {fileID: -662910968, guid: fefa565b53fd3824da5bb99c7d3ab8f4, type: 3}
+  - {fileID: 826624743, guid: fefa565b53fd3824da5bb99c7d3ab8f4, type: 3}
+  protonDepleteFrames:
+  - {fileID: -205835744, guid: fefa565b53fd3824da5bb99c7d3ab8f4, type: 3}
+  - {fileID: 181339178, guid: fefa565b53fd3824da5bb99c7d3ab8f4, type: 3}
+  - {fileID: 1583703069, guid: fefa565b53fd3824da5bb99c7d3ab8f4, type: 3}
+  - {fileID: -13245119, guid: fefa565b53fd3824da5bb99c7d3ab8f4, type: 3}
+  ionAddFrames:
+  - {fileID: -1335607751, guid: 9c2fd77d1851e7d4a848185e792e92dc, type: 3}
+  - {fileID: -1228296283, guid: 9c2fd77d1851e7d4a848185e792e92dc, type: 3}
+  - {fileID: 966579523, guid: 9c2fd77d1851e7d4a848185e792e92dc, type: 3}
+  - {fileID: -178452392, guid: 9c2fd77d1851e7d4a848185e792e92dc, type: 3}
+  ionDepleteFrames:
+  - {fileID: 1458508578, guid: 9c2fd77d1851e7d4a848185e792e92dc, type: 3}
+  - {fileID: -411702977, guid: 9c2fd77d1851e7d4a848185e792e92dc, type: 3}
+  - {fileID: 1158411460, guid: 9c2fd77d1851e7d4a848185e792e92dc, type: 3}
+  - {fileID: -208597422, guid: 9c2fd77d1851e7d4a848185e792e92dc, type: 3}
+  coreNeutral: {fileID: 1391167003, guid: 1c1a3262a0b09e24997b0516cce8c400, type: 3}
+  coreAlpha: {fileID: -1222568964, guid: 1c1a3262a0b09e24997b0516cce8c400, type: 3}
+  coreCathode: {fileID: 423354554, guid: 1c1a3262a0b09e24997b0516cce8c400, type: 3}
+  coreGamma: {fileID: -242491308, guid: 1c1a3262a0b09e24997b0516cce8c400, type: 3}
+  coreIsotope: {fileID: -603468916, guid: 1c1a3262a0b09e24997b0516cce8c400, type: 3}
+  gammaLockBar: {fileID: 1793289012, guid: 1c1a3262a0b09e24997b0516cce8c400, type: 3}
+  reserveVialEmpty: {fileID: -1459997919, guid: 1c1a3262a0b09e24997b0516cce8c400, type: 3}
+  reserveVialCharged: {fileID: 271350748, guid: 1c1a3262a0b09e24997b0516cce8c400, type: 3}
+  bubblePipEmpty: {fileID: 729724949, guid: 1c1a3262a0b09e24997b0516cce8c400, type: 3}
+  bubblePipActive: {fileID: -303467026, guid: 1c1a3262a0b09e24997b0516cce8c400, type: 3}
+  plumbGyroDial: {fileID: -88765517, guid: 1c1a3262a0b09e24997b0516cce8c400, type: 3}
+  dreadPodBackground: {fileID: 1368518910, guid: 1c1a3262a0b09e24997b0516cce8c400, type: 3}
+  arcLampBlackout: {fileID: 1476306034, guid: 1c1a3262a0b09e24997b0516cce8c400, type: 3}
+  arcLampLowAmber: {fileID: -1622646745, guid: 1c1a3262a0b09e24997b0516cce8c400, type: 3}
+  arcLampHighUV: {fileID: 202751628, guid: 1c1a3262a0b09e24997b0516cce8c400, type: 3}
+  arcLampCritical: {fileID: 871244351, guid: 1c1a3262a0b09e24997b0516cce8c400, type: 3}
+  arcLampSiphonJolt: {fileID: 1447445525, guid: 1c1a3262a0b09e24997b0516cce8c400, type: 3}

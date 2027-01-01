@@ -2,6 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Animator parameters and death handling. Attack payloads (projectiles, melee) live on enemy-specific components.
+/// Safely no-ops Animator parameter calls when an enemy uses EnemySpriteSheetAnimator without a RuntimeAnimatorController.
 /// </summary>
 [RequireComponent(typeof(Animator))]
 public class EnemyAnimatorBridge : MonoBehaviour
@@ -18,6 +19,8 @@ public class EnemyAnimatorBridge : MonoBehaviour
 
     [SerializeField]
     bool disablePhysicsOnDeath = true;
+
+    bool HasController => animator != null && animator.runtimeAnimatorController != null;
 
     void Awake()
     {
@@ -44,7 +47,8 @@ public class EnemyAnimatorBridge : MonoBehaviour
 
     void HandleDeath()
     {
-        animator.SetBool(IsDeadHash, true);
+        if (HasController)
+            animator.SetBool(IsDeadHash, true);
 
         if (disablePhysicsOnDeath)
         {
@@ -61,6 +65,9 @@ public class EnemyAnimatorBridge : MonoBehaviour
     {
         get
         {
+            if (!HasController)
+                return false;
+
             AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
             return state.IsName("Attack") || state.IsName("Spawn") || animator.IsInTransition(0);
         }
@@ -68,12 +75,14 @@ public class EnemyAnimatorBridge : MonoBehaviour
 
     public void SetLocomotionSpeed(float speed)
     {
-        animator.SetFloat(SpeedHash, speed);
+        if (HasController)
+            animator.SetFloat(SpeedHash, speed);
     }
 
     public void TriggerAttack()
     {
-        animator.SetTrigger(AttackHash);
+        if (HasController)
+            animator.SetTrigger(AttackHash);
     }
 
     /// <summary>Called from death animation event (same GameObject as Animator).</summary>
